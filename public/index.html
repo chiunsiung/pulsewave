@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulsewave</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Pulsewave home">Pulsewave</a>
+    <div class="searchwrap">
+      <button id="home" class="round" aria-label="Home" data-icon="home" data-size="24"></button>
+      <label class="search"><span data-icon="search" data-size="22"></span>
+        <input id="q" type="search" placeholder="What do you want to play?" aria-label="Search"></label>
+    </div>
+    <div class="avatar" aria-hidden="true">P</div>
+  </header>
+
+  <aside class="side" aria-label="Your library">
+    <span class="lib" data-icon="library" data-size="24"></span>
+    <button id="likedBtn" class="likedtile" aria-label="Liked songs" data-icon="heartfill" data-size="22"></button>
+    <div id="sideList" class="sidelist"></div>
+  </aside>
+
+  <main class="panel">
+    <div class="chips" id="chips">
+      <button class="chip on" data-mood="all">All</button><button class="chip" data-mood="chill">Chill</button>
+      <button class="chip" data-mood="focus">Focus</button><button class="chip" data-mood="night">Night</button>
+    </div>
+    <div id="content"></div>
+  </main>
+
+  <footer class="bar" aria-label="Player">
+    <div class="now"><img id="cover" class="cover" alt="">
+      <div class="meta"><strong id="title">Nothing playing</strong><span id="artist">Pick a song to start</span></div>
+      <button id="barLike" class="ibtn" aria-label="Like" data-icon="heart"></button></div>
+    <div class="center">
+      <div class="ctrl">
+        <button id="shuffle" class="ibtn" aria-label="Shuffle" aria-pressed="false" data-icon="shuffle"></button>
+        <button id="prev" class="ibtn" aria-label="Previous" data-icon="prev" data-size="24"></button>
+        <button id="toggle" class="playbtn" aria-label="Play" data-icon="play" data-size="22"></button>
+        <button id="next" class="ibtn" aria-label="Next" data-icon="next" data-size="24"></button>
+        <button id="repeat" class="ibtn" aria-label="Repeat: off" data-mode="off" data-icon="repeat"></button>
+      </div>
+      <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div>
+    </div>
+    <label class="vol"><span data-icon="volume"></span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></label>
+  </footer>
+</div>
+<script src="player.js"></script>
+<script src="tracks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
