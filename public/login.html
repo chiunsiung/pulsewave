@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in to Pulsewave</title>
+<style>:root{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071412;color:#effffa;font:15px system-ui,sans-serif}
+form{width:min(340px,90vw);display:grid;gap:12px}h1{margin:0;color:#7FFFD4}input,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #25443d;background:#0e211d;color:inherit}
+button{background:#7FFFD4;color:#062019;font-weight:700;cursor:pointer;border:0}button.alt{background:none;color:#7FFFD4}p{margin:0;color:#ffb4a8;min-height:1.4em}</style>
+<form id="f"><h1>Pulsewave</h1><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+<input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" minlength="8" required>
+<p id="msg" role="alert"></p><button value="login">Log in</button><button value="register" class="alt">Create account</button></form>
+<script>f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/'+(e.submitter?.value||'login'),{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+if(r.ok)location.href='/';else msg.textContent=(await r.json()).error}</script></html>

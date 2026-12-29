@@ -16,7 +16,7 @@
       <label class="search"><span data-icon="search" data-size="22"></span>
         <input id="q" type="search" placeholder="What do you want to play?" aria-label="Search"></label>
     </div>
-    <div class="avatar" aria-hidden="true">P</div>
+    <button class="avatar" id="logout">Log out</button>
   </header>
 
   <aside class="side" aria-label="Your library">
@@ -28,11 +28,12 @@
   <main class="panel">
     <div class="chips" id="chips">
       <button class="chip on" data-mood="all">All</button><button class="chip" data-mood="chill">Chill</button>
-      <button class="chip" data-mood="focus">Focus</button><button class="chip" data-mood="night">Night</button>
+      <button class="chip" data-mood="focus">Focus</button><button class="chip" data-mood="night">Night</button><button class="chip" data-mood="jazz">Jazz</button><button class="chip" data-mood="meditation">Meditation</button><button class="chip" data-mood="relax">Relax</button><button class="chip" data-mood="rain">Rain sounds</button>
     </div>
     <div id="content"></div>
   </main>
 
+  <div class="scene" id="scene" hidden><video muted loop playsinline hidden></video><canvas aria-hidden="true"></canvas><h2 id="sceneTitle"></h2><button id="sceneClose">Close</button></div>
   <footer class="bar" aria-label="Player">
     <div class="now"><img id="cover" class="cover" alt="">
       <div class="meta"><strong id="title">Nothing playing</strong><span id="artist">Pick a song to start</span></div>
@@ -52,6 +53,7 @@
 </div>
 <script src="player.js"></script>
 <script src="tracks.js"></script>
+<script src="scene.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
