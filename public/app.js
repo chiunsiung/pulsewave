@@ -23,6 +23,7 @@
   const likes = createLikes(window.localStorage);
   let view = 'home', mood = 'all', query = '', player = null, current = null;
   const flags = { shuffle: false, repeat: 0 };
+  const scene = window.createScene();
 
   // background: trending covers, shown at 10% opacity (= 90% transparent, see --bg-opacity in styles.css)
   $('bg').innerHTML = Array.from({ length: 42 }, (_, i) => `<img alt="" src="${TRACKS[(i * 3) % TRACKS.length].img}">`).join('');
@@ -45,12 +46,11 @@
     } else if (view === 'liked' || query) {
       h = `<h2>${view === 'liked' ? 'Liked songs' : 'Results'}</h2><div class="grid">${l.map(t => card(t)).join('')}</div>`;
     } else {
-      h = `<div class="tiles"><button class="tile" id="tileLiked"><span class="likedtile">${ic('heartfill', 22)}</span><span>Liked Songs</span></button>` +
-        l.slice(0, 7).map(t => `<button class="tile" data-play="${t.id}"><img alt="" src="${t.img}"><span>${esc(t.title)}</span></button>`).join('') + '</div>' +
-        shelf('Jump back in', l) + shelf('Trending lofi', trending(l, 8), true) + shelf('More of what you like', l.slice().reverse());
+      const names = { chill: 'Chill', focus: 'Focus', night: 'Night', jazz: 'Jazz', meditation: 'Meditation', relax: 'Relax', rain: 'Rain sounds' };
+      h = mood !== 'all' ? `<h2>${names[mood]}</h2><div class="grid">${l.map(t => card(t)).join('')}</div>`
+        : shelf('Trending', trending(l, 8), true) + Object.keys(names).map(m => shelf(names[m], l.filter(t => t.mood === m))).join('');
     }
     $('content').innerHTML = h;
-    const tl = $('tileLiked'); if (tl) tl.onclick = () => setView('liked');
   }
   function setView(v) { view = v; $('likedBtn').classList.toggle('on', v === 'liked'); render(); }
 
@@ -64,6 +64,7 @@
     $('artist').textContent = current ? current.artist : 'Pick a song to start';
     const c = $('cover'); current ? c.src = current.img : c.removeAttribute('src'); c.style.visibility = current ? 'visible' : 'hidden';
     const playing = !audio.paused;
+    scene.update(current, playing);
     $('toggle').innerHTML = ic(playing ? 'pause' : 'play', 22); $('toggle').setAttribute('aria-label', playing ? 'Pause' : 'Play');
     $('shuffle').setAttribute('aria-pressed', flags.shuffle);
     const mode = ['off', 'all', 'one'][flags.repeat]; $('repeat').dataset.mode = mode; $('repeat').setAttribute('aria-label', 'Repeat: ' + mode);
@@ -77,9 +78,10 @@
     if (flags.shuffle) player.toggleShuffle();
     for (let i = 0; i < flags.repeat; i++) player.cycleRepeat();
     setCurrent(player.select(id));
+    scene.open();
   }
 
-  $('content').addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p) play(p.dataset.play); });
+  $('content').addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p) current && current.id === p.dataset.play && !audio.paused ? scene.open() : play(p.dataset.play); });
   $('sideList').addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p) play(p.dataset.play); });
   $('likedBtn').onclick = () => setView(view === 'liked' ? 'home' : 'liked');
   $('home').onclick = () => { query = ''; $('q').value = ''; mood = 'all'; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.mood === 'all')); setView('home'); };
@@ -102,5 +104,7 @@
   audio.addEventListener('play', syncBar); audio.addEventListener('pause', syncBar);
   audio.addEventListener('ended', () => player && setCurrent(player.next(true)));
   document.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|BUTTON/.test(e.target.tagName)) { e.preventDefault(); toggle(); } });
+  $('cover').onclick = document.querySelector('.meta').onclick = () => current && scene.open();
+  $('logout').onclick = async () => { audio.pause(); await fetch('/api/logout', { method: 'POST' }); location.href = '/login.html'; };
   render(); syncBar();
 })();
